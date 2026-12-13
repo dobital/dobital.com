@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dobital - IT Solutions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-container">
+        <!-- Logo (Grafik) oben links -->
+        <div class="logo-container">
+            <a href="#home">
+                <!-- Standard-Logo -->
+                <img src="logo.png" alt="DOBITAL" class="logo primary-logo">
+                <!-- Alternativ-Logo (für kleinere Bildschirme) -->
+                <img src="logo-alt.png" alt="Business Logo Alternative" class="logo alt-logo">
+            </a>
+        </div>
+
+        <!-- Navigation Links (jetzt rechts) -->
+        <nav class="main-nav">
+            <a href="#home">Start</a>
+            <a href="#about">Über uns</a>
+            <a href="#services">Leistungen</a>
+            <a href="#contact">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<section id="home" class="hero-section">
+    <div class="hero-content">
+        <!-- Subline für "Willkommen bei" (erscheint zuerst oder vor dem Titel) -->
+        <p id="sub-headline"></p>
+        
+        <!-- Haupttitel mit initialem Cursor zwischen DO und IT -->
+        <h1 id="animated-title">
+            <span id="text-do">DO</span><span class="cursor" id="cursor">_</span><span id="text-it">IT</span>
+        </h1>
+        
+        <a href="#contact" class="btn">Jetzt starten</a>
+    </div>
+</section>
+
+    <!-- Sektion 2: Über uns -->
+    <section id="about" class="content-section">
+        <div class="container">
+            <h2>Über uns</h2>
+            <p>Wir sind ein dynamisches Team, das sich darauf spezialisiert hat, Ihre Visionen in die Realität umzusetzen. Mit jahrelanger Erfahrung und Leidenschaft stehen wir Ihnen zur Seite.</p>
+        </div>
+    </section>
+
+    <!-- Sektion 3: Leistungen -->
+    <section id="services" class="content-section light-bg">
+        <div class="container">
+            <h2>Unsere Leistungen</h2>
+            <div class="services-grid">
+                <div class="service-box">
+                    <h3>Beratung</h3>
+                    <p>Individuelle Strategien, genau auf Ihre Bedürfnisse zugeschnitten.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Umsetzung</h3>
+                    <p>Effiziente und zielgerichtete Realisation Ihrer Projekte.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Support</h3>
+                    <p>Langfristige Betreuung und Optimierung im laufenden Betrieb.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sektion 4: Kontakt -->
+    <section id="contact" class="content-section">
+        <div class="container">
+            <h2>Kontaktieren Sie uns</h2>
+            <p>Haben wir Ihr Interesse geweckt? Schreiben Sie uns eine Nachricht!</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Ihr Name" required>
+                <input type="email" placeholder="Ihre E-Mail-Adresse" required>
+                <textarea placeholder="Ihre Nachricht" rows="5" required></textarea>
+                <button type="submit" class="btn">Nachricht senden</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Dobital. Alle Rechte vorbehalten.</p>
+    </footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const textDo = document.getElementById("text-do");
+        const textIt = document.getElementById("text-it");
+        const cursor = document.getElementById("cursor");
+        const subHeadline = document.getElementById("sub-headline");
+
+        // Schritt 1: Cursor blinkt zwischen DO und IT (Startzustand im HTML bereits gegeben)
+
+        // Schritt 2: Nach 1.5 Sekunden erscheint 'B' und Cursor wandert ans Ende
+        setTimeout(() => {
+            // Wir fügen das 'B' zu "DO" hinzu, sodass es "DOB" heißt
+            textDo.innerText = "DOB";
+            // Wir verschieben den Cursor hinter das "IT" (ans Ende)
+            textIt.parentNode.insertBefore(cursor, textIt.nextSibling);
+        }, 1500);
+
+        // Schritt 3: Nach 2.2 Sekunden erscheint 'A' am Ende
+        setTimeout(() => {
+            textIt.innerText = "ITA"; // Aus "IT" wird "ITA" (ergibt DOBITA mit Cursor dahinter)
+        }, 2200);
+
+        // Schritt 4: Nach 2.8 Sekunden erscheint 'L' am Ende (vollständiges DOBITAL)
+        setTimeout(() => {
+            textIt.innerText = "ITAL"; // Aus "ITA" wird "ITAL" -> DOBITAL
+        }, 2800);
+
+        // Schritt 5: Nach 3.5 Sekunden startet das Tippen von "Willkommen bei" vor dem Titel
+        setTimeout(() => {
+            const prefixText = "Willkommen bei ";
+            let i = 0;
+
+            function typeWriter() {
+                if (i < prefixText.length) {
+                    subHeadline.innerHTML += prefixText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 60); // Tipp-Geschwindigkeit pro Buchstabe
+                }
+            }
+            typeWriter();
+        }, 3500);
+    });
+</script>
+
+</body>
+</html>
