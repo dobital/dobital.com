@@ -362,17 +362,33 @@ footer {
     color: #fff;
 }
 
-/* Blinkender Eingabe-Prompt */
+/* Blinkender Eingabe-Cursor (Unterstrich): an/aus wie in einem Terminal */
 .cursor {
     display: inline-block;
     font-weight: bold;
-    animation: blink 0.8s infinite;
+    animation: blink 1s steps(1) infinite;
     color: #0066cc; /* Farbe des Cursors */
+}
+
+/* Während des Tippens leuchtet der Cursor durchgehend */
+.cursor.typing {
+    animation: none;
 }
 
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
+}
+
+/* Platz für den Titel freihalten, damit der Button beim Tippen nicht springt */
+#animated-title {
+    min-height: 1.6em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cursor {
+        animation: none;
+    }
 }
 
 #sub-headline {
