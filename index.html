@@ -78,11 +78,18 @@
         <div class="container">
             <h2>Kontaktieren Sie uns</h2>
             <p>Haben wir Ihr Interesse geweckt? Schreiben Sie uns eine Nachricht!</p>
-            <form class="contact-form">
-                <input type="text" placeholder="Ihr Name" required>
-                <input type="email" placeholder="Ihre E-Mail-Adresse" required>
-                <textarea placeholder="Ihre Nachricht" rows="5" required></textarea>
+            <form class="contact-form" id="contact-form" action="kontakt.php" method="post">
+                <input type="text" name="name" placeholder="Ihr Name" aria-label="Ihr Name" autocomplete="name" maxlength="100" required>
+                <input type="email" name="email" placeholder="Ihre E-Mail-Adresse" aria-label="Ihre E-Mail-Adresse" autocomplete="email" maxlength="254" required>
+                <textarea name="message" placeholder="Ihre Nachricht" aria-label="Ihre Nachricht" rows="5" maxlength="5000" required></textarea>
+                <!-- Spam-Falle: für Menschen unsichtbar, Bots füllen das Feld aus -->
+                <div class="hp-field" aria-hidden="true">
+                    <label for="website">Website (bitte leer lassen)</label>
+                    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <button type="submit" class="btn">Nachricht senden</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                <p class="form-note">Informationen zur Verarbeitung Ihrer Daten finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
             </form>
         </div>
     </section>
@@ -90,6 +97,7 @@
     <!-- Footer -->
     <footer>
         <p>&copy; Dobital. Alle Rechte vorbehalten.</p>
+        <p class="footer-links"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
     </footer>
 
 <script>
@@ -133,6 +141,40 @@
             }
             typeWriter();
         }, 3500);
+    });
+
+    // Kontaktformular: per fetch an kontakt.php senden und das Ergebnis unter dem Formular anzeigen
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contact-form");
+        const formStatus = document.getElementById("form-status");
+        const button = form.querySelector('button[type="submit"]');
+        const fallbackMessage = "Die Nachricht konnte leider nicht gesendet werden. Bitte schreiben Sie uns direkt an info@dobital.com.";
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            button.disabled = true;
+            formStatus.className = "form-status";
+            formStatus.textContent = "Nachricht wird gesendet …";
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: { "X-Requested-With": "fetch" }
+                });
+                const result = await response.json();
+                formStatus.textContent = result.message || fallbackMessage;
+                formStatus.classList.add(result.ok ? "success" : "error");
+                if (result.ok) {
+                    form.reset();
+                }
+            } catch (error) {
+                formStatus.textContent = fallbackMessage;
+                formStatus.classList.add("error");
+            } finally {
+                button.disabled = false;
+            }
+        });
     });
 </script>
 
